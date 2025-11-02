@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Проїзд та Оплата</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #pay-button { background-color: #007BFF; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.2em; cursor: pointer; }
+        #ticket-output { margin-top: 30px; padding: 20px; border: 2px dashed #007BFF; width: 300px; margin: 30px auto; display: none; text-align: left; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'index' %}">← Назад</a>
+    <h1>🎟️ Проїзд</h1>
+    <p>Насолоджуйтесь поїздкою! Вартість проїзду: 50 грн.</p>
+
+    <button id="pay-button" onclick="generateTicket()">
+        Оплатити
+    </button>
+
+    <div id="ticket-output">
+        <h2>Ваш Квиток</h2>
+        <p><strong>Час видачі:</strong> <span id="time-output"></span></p>
+        <p><strong>Унікальний Код:</strong> <span id="code-output"></span></p>
+        <p><strong>Вартість:</strong> 50 грн</p>
+        <p style="text-align: center; margin-top: 15px;">**Щасливої подорожі!**</p>
+    </div>
+
+    <script>
+        function generateTicket() {
+            const uniqueCode = 'BUS-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            
+            document.getElementById('time-output').innerText = timeString;
+            document.getElementById('code-output').innerText = uniqueCode;
+            document.getElementById('ticket-output').style.display = 'block';
+            document.getElementById('pay-button').style.display = 'none'; 
+        }
+    </script>
+</body>
+</html>

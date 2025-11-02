@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель Адміна Залу 🎮</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f0f8ff; }
+        h1 { color: #1e3a8a; }
+        .station-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .station-card {
+            background-color: white;
+            border: 1px solid #cceeff;
+            padding: 15px;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.1);
+        }
+        .status-FREE { border-left: 5px solid #28a745; } 
+        .status-BUSY { border-left: 5px solid #dc3545; } 
+        .status-MNT { border-left: 5px solid #ffc107; } 
+        
+        .station-card h3 { margin-top: 0; color: #1e3a8a; }
+        .control-form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .control-form button, .control-form select, .control-form input { padding: 8px; border-radius: 4px; }
+        .btn-extend { background-color: #ff8c00; color: white; border: none; cursor: pointer; }
+        .btn-clear { background-color: #6c757d; color: white; border: none; cursor: pointer; }
+        .time-info { font-weight: bold; color: #dc3545; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'index' %}">← Назад</a>
+    <h1>🎮 Панель Адміністратора Геймерського Залу</h1>
+    <p>Часовий пояс: **{{ TIME_ZONE }}** (Київ)</p>
+    
+    <div class="station-grid">
+        {% for station in all_stations %}
+            <div class="station-card status-{{ station.status }}">
+                <h3>{{ station.name }}</h3>
+                <p>Поточний статус: <strong>{{ station.get_status_display }}</strong></p>
+                {% if station.session_ends %}
+                    <p class="time-info">Кінець сесії: {{ station.session_ends|date:"H:i:s" }}</p>
+                {% else %}
+                    <p class="time-info">Час не встановлено</p>
+                {% endif %}
+
+                <form method="POST" action="{% url 'update_gaming_station' station_id=station.id %}" class="control-form">
+                    {% csrf_token %}
+                    
+                    <select name="status">
+                        <option value="">— Змінити статус —</option>
+                        {% for code, display in status_choices %}
+                            <option value="{{ code }}" {% if station.status == code %}selected{% endif %}>{{ display }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <div style="display: flex; gap: 5px; align-items: center;">
+                        <input type="number" name="custom_extend_minutes" placeholder="Хвилин для додавання" min="1" style="flex-grow: 1;">
+                        <button type="submit" class="btn-extend" style="flex-grow: 2;">
+                            Додати Час
+                        </button>
+                    </div>
+
+                    <button type="submit" name="action" value="extend_time" class="btn-extend">
+                        +1 Година (60 хв)
+                    </button>
+                    
+                    <button type="submit" name="action" value="clear_session" class="btn-clear">
+                        Звільнити / Закрити Сесію
+                    </button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню Кав'ярні</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .menu-item { margin: 15px auto; padding: 10px; border: 1px solid #ddd; width: 300px; display: flex; justify-content: space-between; align-items: center; }
+        .order-btn { 
+            background-color: #4CAF50; 
+            color: white; 
+            padding: 8px 15px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .message { margin-top: 20px; padding: 10px; background-color: #e6ffe6; border: 1px solid #4CAF50; color: #4CAF50; font-weight: bold; width: fit-content; margin: 20px auto; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'index' %}">← Назад</a>
+    <h1>☕ Меню Кав'ярні</h1>
+    <p>Виберіть напій. Замовлення миттєво з'явиться у баристи.</p>
+
+    {% if success_message %}
+        <div class="message">{{ success_message }}</div>
+    {% endif %}
+
+    {% for code, display_name in menu_items %}
+        <div class="menu-item">
+            <span>{{ display_name }}</span>
+            <a href="{% url 'create_coffee_order' item_code=code %}" class="order-btn">
+                Замовити
+            </a>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

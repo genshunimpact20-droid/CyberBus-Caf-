@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus-Cafe-Gaming 🚌☕🎮</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f4; }
+        .container { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
+        .service-option {
+            width: 250px;
+            padding: 30px;
+            border: 2px solid #5C7AEA;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            background-color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Ласкаво просимо на Bus-Cafe-Gaming!</h1>
+    <p>Оберіть послугу. Кожна поїздка — натхнення!</p>
+
+    <div class="container">
+        <a href="{% url 'coffee' %}" class="service-option">
+            <h2>1. ☕ Кава</h2>
+            <p>Меню, вибір напоїв та замовлення.</p>
+        </a>
+
+        <a href="{% url 'gaming_hall' %}" class="service-option">
+            <h2>2. 🎮 Зал</h2>
+            <p>Вибір комп'ютера та бронювання часу.</p>
+        </a>
+
+        <a href="{% url 'ticket' %}" class="service-option">
+            <h2>3. 🎟️ Проїзд</h2>
+            <p>Оплата квитка та подорожі автобусом.</p>
+        </a>
+    </div>
+   
+</body>
+</html>
